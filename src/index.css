@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@layer base {
+  :root {
+    --background: 220 20% 7%;
+    --foreground: 0 0% 95%;
+
+    --card: 220 18% 10%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 220 18% 10%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 0 85% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 15% 16%;
+    --secondary-foreground: 0 0% 90%;
+
+    --muted: 220 12% 14%;
+    --muted-foreground: 220 10% 55%;
+
+    --accent: 35 95% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 145 65% 42%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 35 95% 55%;
+    --warning-foreground: 0 0% 10%;
+
+    --emergency-red: 0 85% 55%;
+    --emergency-red-glow: 0 85% 45%;
+    --emergency-blue: 220 80% 55%;
+    --emergency-orange: 25 95% 55%;
+
+    --border: 220 15% 18%;
+    --input: 220 15% 18%;
+    --ring: 0 85% 55%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 220 20% 7%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 0 85% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 15% 16%;
+    --sidebar-accent-foreground: 0 0% 90%;
+    --sidebar-border: 220 15% 18%;
+    --sidebar-ring: 0 85% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+@layer utilities {
+  .emergency-glow {
+    box-shadow: 0 0 30px hsl(var(--emergency-red) / 0.4),
+                0 0 60px hsl(var(--emergency-red) / 0.2),
+                0 0 100px hsl(var(--emergency-red) / 0.1);
+  }
+
+  .police-glow {
+    box-shadow: 0 0 30px hsl(var(--emergency-blue) / 0.4),
+                0 0 60px hsl(var(--emergency-blue) / 0.2);
+  }
+
+  .fire-glow {
+    box-shadow: 0 0 30px hsl(var(--emergency-orange) / 0.4),
+                0 0 60px hsl(var(--emergency-orange) / 0.2);
+  }
+
+  .medical-glow {
+    box-shadow: 0 0 30px hsl(var(--emergency-red) / 0.4),
+                0 0 60px hsl(var(--emergency-red) / 0.2);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+@keyframes pulse-ring-slow {
+  0% {
+    transform: scale(1);
+    opacity: 0.3;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+@keyframes emergency-flash {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 1.5s ease-out infinite;
+}
+
+.animate-pulse-ring-slow {
+  animation: pulse-ring-slow 2s ease-out infinite 0.3s;
+}
+
+.animate-emergency-flash {
+  animation: emergency-flash 0.8s ease-in-out infinite;
+}
